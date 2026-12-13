@@ -11,9 +11,8 @@
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <header>
-      <h1>Odin Recipes</h1>
-      <p>Easy comfort food and sweet treats you can make at home.</p>
+    <header class="home-header">
+      <p class="site-name"><a href="index.html">Odin Recipes</a></p>
       <nav aria-label="Main">
         <ul>
           <li><a href="index.html" aria-current="page">Home</a></li>
@@ -23,6 +22,11 @@
           <li><a href="feedback.html">Feedback</a></li>
         </ul>
       </nav>
+      <div class="hero">
+        <h1>Odin Recipes</h1>
+        <p>Easy comfort food and sweet treats you can make at home.</p>
+        <a class="button" href="#recipes-heading">See the recipes</a>
+      </div>
     </header>
 
     <main id="main-content">
@@ -37,10 +41,28 @@
 
       <section aria-labelledby="recipes-heading">
         <h2 id="recipes-heading">Recipes</h2>
-        <ul>
-          <li><a href="recipes/mac-and-cheese.html">Tini's Mac and Cheese</a>: creamy three-cheese pasta baked until golden.</li>
-          <li><a href="recipes/banana-cake.html">Banana Cake</a>: a moist loaf cake made with very ripe bananas.</li>
-          <li><a href="recipes/chocolate-chip-cookies.html">Perfect Chocolate Chip Cookies</a>: brown butter cookies with big chocolate chunks.</li>
+        <ul class="recipe-cards">
+          <li>
+            <a href="recipes/mac-and-cheese.html">
+              <img src="images/mac-and-cheese.jpg" alt="" width="1200" height="800">
+              <span class="card-title">Tini's Mac and Cheese</span>
+            </a>
+            <p>Creamy three-cheese pasta baked until golden.</p>
+          </li>
+          <li>
+            <a href="recipes/banana-cake.html">
+              <img src="images/banana-cake.jpg" alt="" width="1200" height="800">
+              <span class="card-title">Banana Cake</span>
+            </a>
+            <p>A moist loaf cake made with very ripe bananas.</p>
+          </li>
+          <li>
+            <a href="recipes/chocolate-chip-cookies.html">
+              <img src="images/chocolate-chip-cookies.jpg" alt="" width="1200" height="800">
+              <span class="card-title">Perfect Chocolate Chip Cookies</span>
+            </a>
+            <p>Brown butter cookies with big chocolate chunks.</p>
+          </li>
         </ul>
       </section>
 
@@ -87,6 +109,21 @@
         </table>
       </section>
 
+      <section aria-labelledby="kitchen-heading">
+        <h2 id="kitchen-heading">From the Kitchen</h2>
+        <p>Good food starts with a messy counter and a little patience.</p>
+        <div class="gallery">
+          <figure>
+            <img src="images/kitchen-mixer.jpg" alt="A cream stand mixer on a wooden counter with a bowl of flour, butter and a rolling pin." width="564" height="376" loading="lazy">
+            <figcaption>Baking day: flour, butter and the stand mixer.</figcaption>
+          </figure>
+          <figure>
+            <img src="images/stovetop-cooking.jpg" alt="A busy stovetop with chicken cooking in a pan and pots of carrots and potatoes boiling." width="1200" height="800" loading="lazy">
+            <figcaption>Dinner cooking on a busy stovetop.</figcaption>
+          </figure>
+        </div>
+      </section>
+
       <section aria-labelledby="feedback-heading">
         <h2 id="feedback-heading">Tried a Recipe?</h2>
         <p>Tell us how it went on the <a href="feedback.html">feedback page</a>.</p>
@@ -95,7 +132,7 @@
 
     <footer>
       <p>Odin Recipes, made for ITE 10 Practical Exercise 5 using The Odin Project Foundations course.</p>
-      <p>Illustrations and the how-to video were made for this project. Recipes are original versions inspired by the creators credited on each page.</p>
+      <p>Recipe ideas from Tini Younger and Tasty, written in my own words.</p>
     </footer>
   </body>
 </html>
