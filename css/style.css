@@ -1,0 +1,157 @@
+/* Minimal readability styles. The project focuses on HTML, so styling is kept small. */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 16px;
+  color: #222;
+}
+
+/* Images and video shrink on small screens instead of overflowing. */
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Wide tables scroll sideways on phones. */
+table {
+  border-collapse: collapse;
+  display: block;
+  overflow-x: auto;
+}
+
+th,
+td {
+  border: 1px solid #999;
+  padding: 6px 10px;
+  text-align: left;
+}
+
+caption {
+  font-weight: bold;
+  text-align: left;
+  padding-bottom: 6px;
+}
+
+a {
+  color: #0645ad;
+}
+
+/* Clear keyboard focus outline for accessibility. */
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus,
+summary:focus {
+  outline: 3px solid #e67e00;
+  outline-offset: 2px;
+}
+
+/* Skip link: hidden until a keyboard user tabs to it. */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  left: 16px;
+  top: 8px;
+  background: #fff;
+  padding: 8px;
+}
+
+nav ul {
+  padding-left: 0;
+  list-style: none;
+}
+
+nav li {
+  display: inline-block;
+  margin-right: 12px;
+}
+
+.site-name {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+/* ---------- Fixes after the first mobile test ---------- */
+
+/* Fix 1: browsers add a 40px left/right margin to <figure>,
+   which wasted space on phones. */
+figure {
+  margin: 0 0 16px;
+}
+
+/* Fix 2: the 40-column textarea made the form wider than the
+   phone screen. Text fields now fill the available width. */
+label {
+  display: block;
+  font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 480px;
+  font: inherit;
+  font-size: 16px; /* 16px stops phones from zooming in when a field is tapped */
+  padding: 8px;
+}
+
+fieldset {
+  min-width: 0; /* fieldsets otherwise refuse to shrink below their content */
+  margin-bottom: 16px;
+}
+
+/* Fix 3: radio buttons and the checkbox sit next to their labels,
+   and buttons are big enough to tap easily (at least 44px tall). */
+.rating p,
+input[type="checkbox"] + label {
+  display: inline;
+}
+
+.rating p {
+  display: block;
+  margin: 4px 0;
+}
+
+.rating label {
+  display: inline;
+  font-weight: normal;
+}
+
+input[type="checkbox"] + label {
+  font-weight: normal;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  vertical-align: middle;
+}
+
+button {
+  font: inherit;
+  min-height: 44px;
+  padding: 8px 16px;
+  margin-right: 8px;
+}
+
+small {
+  display: block;
+  color: #555;
+}
+
+/* Nav links get extra padding so they are easier to tap on phones. */
+nav a {
+  display: inline-block;
+  padding: 6px 0;
+}
