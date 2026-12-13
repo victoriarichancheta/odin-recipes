@@ -1,134 +1,239 @@
-/* Minimal readability styles. The project focuses on HTML, so styling is kept small. */
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.6;
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 0 16px;
-  color: #222;
+/* =========================================================
+   Odin Recipes – stylesheet
+   The HTML does the real work (structure, tables, form, media).
+   This file only makes it look clean and readable.
+   ========================================================= */
+
+/* ---------- Colors used across the site ---------- */
+:root {
+  --cream: #fffaf3;       /* page background */
+  --card: #ffffff;        /* content background */
+  --text: #2b2118;        /* main text (dark brown) */
+  --muted: #5c4f44;       /* captions and hints */
+  --accent: #b4410c;      /* links and buttons (5.6:1 contrast on white) */
+  --accent-dark: #8a3209; /* hover color */
+  --line: #eadfd2;        /* borders */
+  --header: #3b2314;      /* header banner (chocolate brown) */
 }
 
-/* Images and video shrink on small screens instead of overflowing. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--cream);
+}
+
+/* ---------- Header banner and navigation ---------- */
+header {
+  background-color: var(--header);
+  color: #fff;
+  padding: 24px 16px 8px;
+  text-align: center;
+}
+
+header h1,
+.site-name {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.site-name a {
+  color: #fff;
+  text-decoration: none;
+}
+
+header > p {
+  margin: 4px 0 0;
+  color: #f3e3cf;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+nav a {
+  display: inline-block;
+  padding: 8px 14px; /* about 44px tall: easy to tap on phones */
+  border-radius: 999px;
+  color: #fff;
+  text-decoration: none;
+}
+
+nav a:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* The page you are on gets a solid pill so it stands out */
+nav a[aria-current="page"] {
+  background-color: #fff;
+  color: var(--header);
+  font-weight: 700;
+}
+
+/* ---------- Main content card ---------- */
+main {
+  max-width: 820px;
+  margin: 32px auto;
+  padding: 32px;
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(59, 35, 20, 0.08);
+}
+
+main h1 {
+  margin-top: 0;
+  font-size: 2.2rem;
+  line-height: 1.2;
+}
+
+h2 {
+  margin-top: 32px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--line);
+  font-size: 1.4rem;
+}
+
+/* No extra gap above the first heading inside the card */
+main > section:first-child > h2:first-child {
+  margin-top: 0;
+}
+
+a {
+  color: var(--accent);
+}
+
+a:hover {
+  color: var(--accent-dark);
+}
+
+/* ---------- Images, video and captions ---------- */
+figure {
+  margin: 0 0 16px; /* browsers add a 40px side margin by default */
+}
+
 img,
 video {
+  display: block;
   max-width: 100%;
   height: auto;
+  border-radius: 12px;
 }
 
-/* Wide tables scroll sideways on phones. */
+figcaption {
+  margin-top: 6px;
+  font-size: 0.95rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+details {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background-color: var(--cream);
+  border-radius: 8px;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* ---------- Lists ---------- */
+main ul li,
+main ol li {
+  margin-bottom: 6px;
+}
+
+main ol li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ---------- Tables ---------- */
 table {
-  border-collapse: collapse;
-  display: block;
+  display: block;      /* lets a wide table scroll sideways on phones */
   overflow-x: auto;
+  border-collapse: collapse;
+  max-width: 100%;
+}
+
+caption {
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: 8px;
 }
 
 th,
 td {
-  border: 1px solid #999;
-  padding: 6px 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
   text-align: left;
 }
 
-caption {
-  font-weight: bold;
-  text-align: left;
-  padding-bottom: 6px;
+thead th {
+  background-color: var(--header);
+  color: #fff;
 }
 
-a {
-  color: #0645ad;
+tbody tr:nth-child(even) {
+  background-color: var(--cream);
 }
 
-/* Clear keyboard focus outline for accessibility. */
-a:focus,
-button:focus,
-input:focus,
-select:focus,
-textarea:focus,
-summary:focus {
-  outline: 3px solid #e67e00;
-  outline-offset: 2px;
+/* ---------- Feedback form ---------- */
+fieldset {
+  min-width: 0;  /* lets the fieldset shrink on small screens */
+  margin: 0 0 20px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
 }
 
-/* Skip link: hidden until a keyboard user tabs to it. */
-.skip-link {
-  position: absolute;
-  left: -9999px;
+legend {
+  padding: 0 6px;
+  font-weight: 700;
 }
 
-.skip-link:focus {
-  left: 16px;
-  top: 8px;
-  background: #fff;
-  padding: 8px;
-}
-
-nav ul {
-  padding-left: 0;
-  list-style: none;
-}
-
-nav li {
-  display: inline-block;
-  margin-right: 12px;
-}
-
-.site-name {
-  font-size: 1.5rem;
-  font-weight: bold;
-}
-
-/* ---------- Fixes after the first mobile test ---------- */
-
-/* Fix 1: browsers add a 40px left/right margin to <figure>,
-   which wasted space on phones. */
-figure {
-  margin: 0 0 16px;
-}
-
-/* Fix 2: the 40-column textarea made the form wider than the
-   phone screen. Text fields now fill the available width. */
 label {
   display: block;
-  font-weight: bold;
+  font-weight: 600;
 }
 
 input[type="text"],
 input[type="email"],
 select,
 textarea {
-  box-sizing: border-box;
   width: 100%;
   max-width: 480px;
+  padding: 10px;
   font: inherit;
-  font-size: 16px; /* 16px stops phones from zooming in when a field is tapped */
-  padding: 8px;
+  font-size: 16px; /* 16px stops phones from zooming in on tap */
+  border: 1px solid #b9a998;
+  border-radius: 8px;
+  background-color: #fff;
 }
 
-fieldset {
-  min-width: 0; /* fieldsets otherwise refuse to shrink below their content */
-  margin-bottom: 16px;
-}
-
-/* Fix 3: radio buttons and the checkbox sit next to their labels,
-   and buttons are big enough to tap easily (at least 44px tall). */
-.rating p,
-input[type="checkbox"] + label {
-  display: inline;
-}
-
+/* Radio buttons and the checkbox sit beside their labels */
 .rating p {
-  display: block;
   margin: 4px 0;
 }
 
-.rating label {
-  display: inline;
-  font-weight: normal;
-}
-
+.rating label,
 input[type="checkbox"] + label {
-  font-weight: normal;
+  display: inline;
+  font-weight: 400;
 }
 
 input[type="radio"],
@@ -136,22 +241,93 @@ input[type="checkbox"] {
   width: 20px;
   height: 20px;
   vertical-align: middle;
-}
-
-button {
-  font: inherit;
-  min-height: 44px;
-  padding: 8px 16px;
-  margin-right: 8px;
+  accent-color: var(--accent);
 }
 
 small {
   display: block;
-  color: #555;
+  color: var(--muted);
 }
 
-/* Nav links get extra padding so they are easier to tap on phones. */
-nav a {
-  display: inline-block;
-  padding: 6px 0;
+button {
+  min-height: 44px;
+  padding: 10px 20px;
+  margin-right: 8px;
+  font: inherit;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button[type="submit"] {
+  color: #fff;
+  background-color: var(--accent);
+  border: 2px solid var(--accent);
+}
+
+button[type="submit"]:hover {
+  background-color: var(--accent-dark);
+}
+
+button[type="reset"] {
+  color: var(--text);
+  background-color: #fff;
+  border: 2px solid #b9a998;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  max-width: 820px;
+  margin: 0 auto 32px;
+  padding: 0 16px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ---------- Accessibility helpers ---------- */
+
+/* Clear keyboard focus outline */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #e67e00;
+  outline-offset: 2px;
+}
+
+/* Skip link: hidden until a keyboard user presses Tab */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 10;
+  padding: 8px 12px;
+  background-color: #fff;
+  color: var(--text);
+  border-radius: 8px;
+}
+
+.skip-link:focus {
+  left: 8px;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 600px) {
+  main {
+    margin: 16px 8px;
+    padding: 20px 16px;
+    border-radius: 12px;
+  }
+
+  main h1 {
+    font-size: 1.8rem;
+  }
+
+  header h1,
+  .site-name {
+    font-size: 1.6rem;
+  }
 }
