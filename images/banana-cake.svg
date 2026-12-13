@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" role="img" aria-labelledby="t">
+  <title id="t">Illustration of a sliced banana loaf cake on a wooden board with two bananas</title>
+  <rect width="600" height="400" fill="#cfe3d4"/>
+  <!-- board -->
+  <rect x="40" y="250" width="520" height="70" rx="20" fill="#b07a48"/>
+  <rect x="40" y="250" width="520" height="16" rx="8" fill="#c48d57"/>
+  <!-- loaf -->
+  <path d="M90 255 L105 165 Q110 105 240 100 Q370 105 375 165 L390 255 Z" fill="#8a5225"/>
+  <path d="M120 150 Q240 120 360 150" stroke="#6e3d18" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M170 125 q70 25 140 0" stroke="#a8682f" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <!-- slice -->
+  <path d="M410 255 L420 165 Q450 150 480 165 L490 255 Z" fill="#e8c27c"/>
+  <path d="M420 165 Q450 150 480 165" stroke="#8a5225" stroke-width="10" fill="none"/>
+  <path d="M410 255 L420 165 M490 255 L480 165" stroke="#8a5225" stroke-width="6"/>
+  <g fill="#7a4a22"><circle cx="440" cy="200" r="3"/><circle cx="462" cy="220" r="3"/><circle cx="447" cy="238" r="3"/><circle cx="470" cy="190" r="3"/></g>
+  <!-- bananas -->
+  <g transform="translate(330 300) rotate(-10)">
+    <path d="M0 0 q90 45 190 -15 q-10 30 -40 40 q-90 25 -150 -10 z" fill="#f7d33d" stroke="#c9a215" stroke-width="3"/>
+    <path d="M190 -15 l14 -8" stroke="#6b4f1a" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(300 330) rotate(-2)">
+    <path d="M0 0 q90 40 190 -10 q-12 28 -42 36 q-88 20 -148 -10 z" fill="#f2c92e" stroke="#c9a215" stroke-width="3"/>
+  </g>
+</svg>
