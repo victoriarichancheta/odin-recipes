@@ -10,6 +10,7 @@
   --accent-dark: #8a3209;
   --line: #eadfd2;
   --header: #3b2314;
+  --baby-blue: #d6ecff;
 }
 
 * {
@@ -63,12 +64,13 @@ nav a {
 }
 
 nav a:hover {
-  background-color: rgba(255, 255, 255, 0.15);
+  background-color: var(--baby-blue);
+  color: var(--header);
 }
 
 /* highlight the page you are on */
 nav a[aria-current="page"] {
-  background-color: #fff;
+  background-color: var(--baby-blue);
   color: var(--header);
   font-weight: 700;
 }
@@ -115,7 +117,8 @@ nav a[aria-current="page"] {
 }
 
 .button:hover {
-  background-color: var(--accent-dark);
+  background-color: var(--baby-blue);
+  color: var(--header);
 }
 
 /* ===== main content box ===== */
@@ -125,7 +128,7 @@ main {
   margin: 32px auto;
   padding: 32px;
   background-color: var(--card);
-  border: 1px solid var(--line);
+  border: 2px solid var(--accent);
   border-radius: 16px;
   box-shadow: 0 4px 16px rgba(59, 35, 20, 0.08);
 }
@@ -152,7 +155,8 @@ a {
 }
 
 a:hover {
-  color: var(--accent-dark);
+  background-color: var(--baby-blue);
+  color: var(--header);
 }
 
 /* ===== photos and video ===== */
@@ -170,6 +174,11 @@ video {
 }
 
 /* every food photo gets the same 3:2 shape */
+article figure img,
+.gallery img {
+  border: 3px solid var(--accent);
+}
+
 article figure img,
 .recipe-cards img,
 .gallery img {
@@ -209,7 +218,7 @@ summary {
 
 .recipe-cards li {
   flex: 1;
-  border: 1px solid var(--line);
+  border: 2px solid var(--accent);
   border-radius: 12px;
   overflow: hidden;
   background-color: var(--cream);
@@ -222,6 +231,7 @@ summary {
 
 .recipe-cards img {
   border-radius: 0;
+  border-bottom: 2px solid var(--accent);
 }
 
 .card-title {
@@ -365,8 +375,11 @@ button[type="submit"] {
   border: 2px solid var(--accent);
 }
 
-button[type="submit"]:hover {
-  background-color: var(--accent-dark);
+button[type="submit"]:hover,
+button[type="reset"]:hover {
+  background-color: var(--baby-blue);
+  border-color: var(--baby-blue);
+  color: var(--header);
 }
 
 button[type="reset"] {
@@ -394,7 +407,7 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 summary:focus-visible {
-  outline: 3px solid #e67e00;
+  outline: 3px solid #7cc0ff;
   outline-offset: 2px;
 }
 
