@@ -3,6 +3,8 @@
 A multi-page recipe website built for **ITE 10 – Practical Exercise 5: HTML Development**, based on the
 [Odin Recipes project](https://www.theodinproject.com/lessons/foundations-recipes) from The Odin Project Foundations course.
 
+**Live site:** https://victoriarichancheta.github.io/odin-recipes/
+
 ## Pages
 
 | Page | File |
